@@ -12,15 +12,20 @@ class Neural:
         self.activation = activation
 
     def get_value(self):
-        return self.activation(np.dot(self.weight, self.input) + self.bias)
+        return self.activation(np.dot(self.input, self.weight) + self.bias).item()
 
 def sigmoid(x):
     """Compute the sigmoid activation function."""
     return 1.0 / (1.0 + np.exp(-x))
 
 if __name__ == "__main__":
-    input = Neural(3, sigmoid, random.uniform(-100.0, 100.0), random.uniform(-100.0, 100.0))
-    hidden_1 = Neural(input.get_value(), sigmoid, random.uniform(-100.0, 100.0), random.uniform(-100.0, 100.0))
-    hidden_2 = Neural(hidden_1.get_value(), sigmoid, random.uniform(-100.0, 100.0), random.uniform(-100.0, 100.0))
-    print(hidden_2.get_value())
+    x = 3
+    y = 4
+    h11 = Neural(np.array([[x, y]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+    h12 = Neural(np.array([[x, y]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+    h21 = Neural(np.array([[h11.get_value(), h12.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+    h22 = Neural(np.array([[h11.get_value(), h12.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+    output1 = Neural(np.array([[h21.get_value(), h22.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+    output2 = Neural(np.array([[h21.get_value(), h22.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+    print(output1.get_value(), output2.get_value())
 
