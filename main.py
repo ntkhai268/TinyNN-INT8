@@ -27,12 +27,21 @@ class NeuralNetwork:
 def sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
 
-if __name__ == "__main__":
-    x = np.array([[3, 4]])
+def cal_cost(y_pred, y_true):
+    """Compute Mean Squared Error cost (3Blue1Brown style) across a batch."""
+    return np.mean(np.sum((y_pred - y_true) ** 2, axis=1))
 
-    nn = NeuralNetwork([2, 4, 4, 2], sigmoid)
+if __name__ == "__main__":
+    data = np.load("data/mnist.npz")
+    x = data["x_train"][0]
+    y = np.zeros((1, 10))
+    y[0, data["y_train"][0]] = 1.0 
+    x = x.reshape(1, -1) / 255.0
+
+    nn = NeuralNetwork([784, 16, 16, 10], sigmoid)
 
     output = nn.forward(x)
 
-    print(output.shape)
-    print(output)
+    print("Dự đoán: ", output)
+    print("Thực tế: ", y)
+    print("Cost = ", cal_cost(output, y))
