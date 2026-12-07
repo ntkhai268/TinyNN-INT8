@@ -16,7 +16,7 @@ class Neural:
         self.bias = bias 
         self.activation = activation
 
-    def get_value(self):
+    def forward(self):
         return self.activation(self.weight* self.input + self.bias)
 ```
 
@@ -25,13 +25,13 @@ Như thế thì chúng ta có thể tính ra output một cách cực kì đơn 
 ```python
 x = 3 #input
 h1 = Neural(x, sigmoid, random.uniform(-1.0, 1.0), random.uniform(-1.0, 1.0)) #hidden layer 1
-h2 = Neural(h1.get_value(), sigmoid, random.uniform(-1.0, 1.0), random.uniform(-1.0, 1.0)) #hidden layer 2
-print(hidden_2.get_value()) #output
+h2 = Neural(h1.forward(), sigmoid, random.uniform(-1.0, 1.0), random.uniform(-1.0, 1.0)) #hidden layer 2
+print(hidden_2.forward()) #output
 ```
 
 Tuy nhiên, ta nên đặt vấn đề là, liệu cách code này sẽ ổn nếu mạng neural của chúng ta phức tạp hơn?
 
-Thử code xem trường hợp mạng Neural của chúng ta gấp đôi số neural hiện tại ở mỗi lớp thì code sẽ trông như thế nào. Thật ra chúng ta sẽ không dùng class Neural để code được, bởi vì hàm get_value của nó chỉ nhận input và weight là một số, nhưng ở đây chúng ta lại có 2 input và 2 weight. Vậy nên, chúng ta sẽ nhìn ở góc độ nhân 2 ma trận. 
+Thử code xem trường hợp mạng Neural của chúng ta gấp đôi số neural hiện tại ở mỗi lớp thì code sẽ trông như thế nào. Thật ra chúng ta sẽ không dùng class Neural để code được, bởi vì hàm forward của nó chỉ nhận input và weight là một số, nhưng ở đây chúng ta lại có 2 input và 2 weight. Vậy nên, chúng ta sẽ nhìn ở góc độ nhân 2 ma trận. 
  
 Cùng tính tay một biểu thức của 1 neural bất kì, ta được công thức như sau:
 
@@ -41,12 +41,12 @@ Nhìn vào công thức này, chúng ta có thể liên tưởng tới phép nh�
 
 ![Matrix Multiplication View](docs/matrix-multiplication-view.png)
 
-vậy nên, chúng ta có thể sửa nhẹ hàm get_value() lại để đáp ứng cho 2 ma trận
+vậy nên, chúng ta có thể sửa nhẹ hàm forward() lại để đáp ứng cho 2 ma trận
 
 ```python
 class Neural:
     ...
-    def get_value(self):
+    def forward(self):
         return self.activation(np.dot(self.weight, self.input) + self.bias)
 ```
 
@@ -57,11 +57,11 @@ x = 3
 y = 4
 h11 = Neural(np.array([[x, y]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
 h12 = Neural(np.array([[x, y]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
-h21 = Neural(np.array([[h11.get_value(), h12.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
-h22 = Neural(np.array([[h11.get_value(), h12.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
-output1 = Neural(np.array([[h21.get_value(), h22.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
-output2 = Neural(np.array([[h21.get_value(), h22.get_value()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
-print(output1.get_value(), output2.get_value())
+h21 = Neural(np.array([[h11.forward(), h12.forward()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+h22 = Neural(np.array([[h11.forward(), h12.forward()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+output1 = Neural(np.array([[h21.forward(), h22.forward()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+output2 = Neural(np.array([[h21.forward(), h22.forward()]]), sigmoid, np.random.uniform(-1.0, 1.0, size=(2, 1)), random.uniform(-1.0, 1.0))
+print(output1.forward(), output2.forward())
 ```
 
 Như chúng ta thấy, số LoC đã tăng theo số neural, như vậy, nếu một mạng, với mỗi layer của nó có hàng trăm neural thì chúng ta sẽ khai báo từng biến như vậy? 
@@ -70,6 +70,25 @@ Như chúng ta thấy, số LoC đã tăng theo số neural, như vậy, nếu m
 
 Chúng ta đã có một góc nhìn khác là theo hướng ma trận, vậy tại sao chúng ta không nhìn rộng ra thêm tí nữa. Nhìn vào công thức tính h11 và h12, chúng ta cũng có thể viết lại theo hướng ma trận. Như vậy, mỗi Layer sẽ là một ma trận, và layer sau sẽ phụ thuộc vào layer trước. Vậy nên, để code đỡ rối hơn, trong gọn hơn, chúng ta sẽ define một class lớn hơn là class Layer.
 
+```python
+class Layer:
+    def __init__(self, input, activation, weight, bias):
+        self.input = input
+        self.weight = weight
+        self.bias = bias 
+        self.activation = activation
+    
+    def forward(self):
+        return self.activation(np.dot(self.input, self.weight) + self.bias)
+```
+Khi đó, code của chúng ta sẽ được tinh gọn hơn nhiều
+
+```python
+x = np.array([[3, 4]])  # (1, 2)
+h1 = Layer(x, sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.uniform(-1, 1, (1, 2)))
+h2 = Layer(h1.forward(), sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.uniform(-1, 1, (1, 2)))
+out = Layer(h2.forward(), sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.uniform(-1, 1, (1, 2)))
+```
 
 
 
