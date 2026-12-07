@@ -90,7 +90,49 @@ h2 = Layer(h1.forward(), sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.un
 out = Layer(h2.forward(), sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.uniform(-1, 1, (1, 2)))
 ```
 
+Hiện tại chúng ta vẫn đang code mạng nơ-ron theo kiểu ghép thủ công từng Layer ở bên ngoài, chưa đóng gói lại thành một thực thể nơ ron thống nhất. Vậy nên chúng ta cần phải define thêm class NeuralNetwork để quản lý toàn bộ các theo theo đúng tinh thần của OOP.
 
+Nguyên cụm code trên chính là một mạng neural, nhìn vào đó, chúng ta cũng có thể ngờ ngợ hình dung được class NeuralNetwork shape nó sẽ như nào. Các khái niệm liên quan là input, các hidden layers, output, weight, bias, activation, tuy nhiên, input + hidden layers + output có thể được coi là 1 layer. Và thông tin của chúng ta cần biết đối với mỗi layer chỉ là số neural của nó. 
+
+Đây là class NeuralNetwork mà tôi đã defined:
+
+```python
+class NeuralNetwork:
+    def __init__(self, layers, activation):
+        self.activation = activation
+        self.layers = self.creat_layer(layers)
+        
+    def creat_layers(self, layers):
+        arr_layers = []
+        for i in range (1, len(layers)):
+            new_layer = Layer(self.activation, np.random.uniform(-1, 1, (layers[i - 1], layers[i])), np.random.uniform(-1, 1, (1, layers[i])))
+            arr_layers.append(new_layer)
+        return arr_layers
+
+    def forward(self, x):
+        for layer in self.layers:
+            x = layer.forward(x)
+        return x
+```
+
+và cũng có sửa lại class Layer để đáp ứng được
+```python
+class Layer:
+    def __init__(self, activation, weight, bias):
+        self.weight = weight
+        self.bias = bias 
+        self.activation = activation
+    
+    def forward(self, x):
+        return self.activation(np.dot(x, self.weight) + self.bias)
+```
+
+khi đó code của chúng ta sẽ đơn giản hơn nhiều:
+```python
+x = np.array([[3, 4]])
+nn = NeuralNetwork([2, 4, 4, 2], sigmoid)
+output = nn.forward(x)
+```
 
 
 
