@@ -1,4 +1,4 @@
-...
+## 1. Đơn giản hóa Neural Network
 
 Đơn giản hóa lại một Neural Network chúng ta sẽ có:
 
@@ -28,6 +28,8 @@ h1 = Neural(x, sigmoid, random.uniform(-1.0, 1.0), random.uniform(-1.0, 1.0)) #h
 h2 = Neural(h1.forward(), sigmoid, random.uniform(-1.0, 1.0), random.uniform(-1.0, 1.0)) #hidden layer 2
 print(hidden_2.forward()) #output
 ```
+
+## 2. Góc nhìn Ma trận & Từ Neural sang Layer
 
 Tuy nhiên, ta nên đặt vấn đề là, liệu cách code này sẽ ổn nếu mạng neural của chúng ta phức tạp hơn?
 
@@ -68,7 +70,7 @@ Như chúng ta thấy, số LoC đã tăng theo số neural, như vậy, nếu m
 
 Đương nhiên chúng ta sẽ không làm như vậy.
 
-Chúng ta đã có một góc nhìn khác là theo hướng ma trận, vậy tại sao chúng ta không nhìn rộng ra thêm tí nữa. Nhìn vào công thức tính h11 và h12, chúng ta cũng có thể viết lại theo hướng ma trận. Như vậy, mỗi Layer sẽ là một ma trận, và layer sau sẽ phụ thuộc vào layer trước. Vậy nên, để code đỡ rối hơn, trong gọn hơn, chúng ta sẽ define một class lớn hơn là class Layer.
+Chúng ta đã có một góc nhìn khác là theo hướng ma trận, vậy tại sao chúng ta không nhìn rộng ra thêm tí nữa. Nhìn vào công thức tính h11 và h12, chúng ta cũng có thể viết lại theo hướng ma trận. Như vậy, mỗi Layer sẽ là một ma trận, và layer sau sẽ phụ thuộc vào layer trước. Vậy nên, để code đỡ rối hơn, trông gọn hơn, chúng ta sẽ define một class lớn hơn là class Layer.
 
 ```python
 class Layer:
@@ -90,11 +92,13 @@ h2 = Layer(h1.forward(), sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.un
 out = Layer(h2.forward(), sigmoid, np.random.uniform(-1, 1, (2, 2)), np.random.uniform(-1, 1, (1, 2)))
 ```
 
-Hiện tại chúng ta vẫn đang code mạng nơ-ron theo kiểu ghép thủ công từng Layer ở bên ngoài, chưa đóng gói lại thành một thực thể nơ ron thống nhất. Vậy nên chúng ta cần phải define thêm class NeuralNetwork để quản lý toàn bộ các theo theo đúng tinh thần của OOP.
+## 3. Đóng gói OOP: `NeuralNetwork`
+
+Hiện tại chúng ta vẫn đang code mạng nơ-ron theo kiểu ghép thủ công từng Layer ở bên ngoài, chưa đóng gói lại thành một thực thể nơ ron thống nhất. Vậy nên chúng ta cần phải define thêm class NeuralNetwork để quản lý toàn bộ các lớp theo đúng tinh thần của OOP.
 
 Nguyên cụm code trên chính là một mạng neural, nhìn vào đó, chúng ta cũng có thể ngờ ngợ hình dung được class NeuralNetwork shape nó sẽ như nào. Các khái niệm liên quan là input, các hidden layers, output, weight, bias, activation, tuy nhiên, input + hidden layers + output có thể được coi là 1 layer. Và thông tin của chúng ta cần biết đối với mỗi layer chỉ là số neural của nó. 
 
-Đây là class NeuralNetwork mà tôi đã defined:
+Đây là class NeuralNetwork mà tôi đã định nghĩa:
 
 ```python
 class NeuralNetwork:
@@ -134,6 +138,8 @@ nn = NeuralNetwork([2, 4, 4, 2], sigmoid)
 output = nn.forward(x)
 ```
 
+## 4. Áp dụng vào bài toán nhận diện chữ số viết tay (MNIST)
+
 Vậy là chúng ta đã xây được một mạng nơ ron cơ bản. Quay trở lại với bài toán ban đầu là nhận diện chữ số viết tay, mạng nơ ron sẽ làm gì trong bài toán này? Hãy xem mạng nơ ron như một hàm số, cho nó đầu vào, và nó sẽ cho chúng ta đầu ra mong muốn, thế nên, trong bài toán này, mạng nơ ron sẽ nhận vào một hình ảnh chữ số viết tay, và cho ra một con số mà nó nhận diện được (0-9).
 
 Chúng ta sẽ giải bài toán này trên một tập dữ liệu là MNIST, ở đây có hàng ngàn bức ảnh (28 x 28) chữ số viết tay từ 0 - 9, và đáp án tương ứng để chúng ta đối chiếu. 
@@ -142,7 +148,7 @@ Vì đầu vào là một hình ảnh, hay nói cách khác là một ma trận 
 
 Chúng ta sẽ khai báo một mạng nơ ron với kiến trúc như bên dưới để hoàn thành bài toán này, thật ra số lớp, số neural ở lớp ẩn tùy thuộc vào chúng ta quyết định, không phải là bắt buộc phải làm giống bên dưới.
 
-(ảnh)
+![MNIST Architecture 784-16-16-10](docs/mnist-architecture.png)
 
 
 ```python
@@ -163,16 +169,43 @@ print("Thực tế: ", y)
 ```
 
 output là:
-Dự đoán:  [[0.42956631 0.94434944 0.91935676 0.35771531 0.88010886 0.88533065 0.0916909  0.35193381 0.25403093 0 52514561]]
+
+```text
+Dự đoán:  [[0.42956631 0.94434944 0.91935676 0.35771531 0.88010886 0.88533065 0.0916909  0.35193381 0.25403093 0.52514561]]
 Thực tế:  [[0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]]
+```
 
 Nghĩa là mạng Neural hiện tại của chúng ta đang đoán là số 1, còn đáp án chính xác là số 5.
 
-Để mạng của chúng tạ có thể đoán chính xác, thì nó bắt buộc phải qua quá trình học. Vậy thì làm sao những dòng code vô tri của mạng này, lại có thể "học" được? 
+## 5. Hàm Cost — Dạy máy biết đúng sai
+
+Để mạng của chúng ta có thể đoán chính xác, thì nó bắt buộc phải qua quá trình học. Vậy thì làm sao những dòng code vô tri của mạng này, lại có thể "học" được? 
 
 Con người chúng ta muốn học được một thứ gì đó thì phải biết được cái gì là đúng, cái gì là sai. Vậy làm sao để chúng ta có thể nói với máy tính là kết quả nó cho ra là đúng hay là sai? Các nhà khoa học máy tính/ toán học đã nghĩ ra một khái niệm chính là "Cost", Cost càng thấp mạng càng gần với việc trả lời đúng, ngược lại Cost càng cao thì mạng chỉ đang cho ra một kết quả "utter trash". Cost được tính như sau:
 
-(...hình...)
+Với **1 bức ảnh** (10 đầu ra tương ứng chữ số `0..9`):
+
+$$
+\text{Loss} = \sum_{j=0}^{9} (\hat{y}_j - y_j)^2
+$$
+
+Với **1 batch gồm $B$ bức ảnh** (lấy trung bình cộng của tất cả các ảnh):
+
+$$
+\text{Cost} = \frac{1}{B} \sum_{k=1}^{B} \sum_{j=0}^{9} (\hat{y}_{k,j} - y_{k,j})^2
+$$
+
+Trong đó:
+- $\hat{y}$ (`y_pred`): kết quả mạng dự đoán.
+- $y$ (`y_true`): đáp án thật ở dạng one-hot.
+- $B$: số lượng ảnh trong batch.
+
+Chuyển sang code NumPy:
+
+```python
+def cal_cost(y_pred, y_true):
+    return np.mean(np.sum((y_pred - y_true) ** 2, axis=1))
+```
 
 
 
