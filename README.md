@@ -47,7 +47,7 @@ vậy nên, chúng ta có thể sửa nhẹ hàm forward() lại để đáp ứ
 class Neural:
     ...
     def forward(self):
-        return self.activation(np.dot(self.weight, self.input) + self.bias)
+        return self.activation(np.dot(self.input, self.weight) + self.bias)
 ```
 
 sau khi sửa xong thì chúng ta sẽ được code như sau
@@ -100,7 +100,7 @@ Nguyên cụm code trên chính là một mạng neural, nhìn vào đó, chúng
 class NeuralNetwork:
     def __init__(self, layers, activation):
         self.activation = activation
-        self.layers = self.creat_layer(layers)
+        self.layers = self.creat_layers(layers)
         
     def creat_layers(self, layers):
         arr_layers = []
@@ -133,6 +133,49 @@ x = np.array([[3, 4]])
 nn = NeuralNetwork([2, 4, 4, 2], sigmoid)
 output = nn.forward(x)
 ```
+
+Vậy là chúng ta đã xây được một mạng nơ ron cơ bản. Quay trở lại với bài toán ban đầu là nhận diện chữ số viết tay, mạng nơ ron sẽ làm gì trong bài toán này? Hãy xem mạng nơ ron như một hàm số, cho nó đầu vào, và nó sẽ cho chúng ta đầu ra mong muốn, thế nên, trong bài toán này, mạng nơ ron sẽ nhận vào một hình ảnh chữ số viết tay, và cho ra một con số mà nó nhận diện được (0-9).
+
+Chúng ta sẽ giải bài toán này trên một tập dữ liệu là MNIST, ở đây có hàng ngàn bức ảnh (28 x 28) chữ số viết tay từ 0 - 9, và đáp án tương ứng để chúng ta đối chiếu. 
+
+Vì đầu vào là một hình ảnh, hay nói cách khác là một ma trận 28 x 28, chúng ta sẽ flat nó thành 1 ma trận (1 x 784). Đầu ra sẽ là một ma trận (1, 10) (vì có 10 số), và đáp án của mạng sẽ là phần tử có giá trị cao nhất trong ma trận đó.
+
+Chúng ta sẽ khai báo một mạng nơ ron với kiến trúc như bên dưới để hoàn thành bài toán này, thật ra số lớp, số neural ở lớp ẩn tùy thuộc vào chúng ta quyết định, không phải là bắt buộc phải làm giống bên dưới.
+
+(ảnh)
+
+
+```python
+nn = NeuralNetwork([784, 16, 16, 10], sigmoid)
+```
+
+Bây giờ, chúng ta sẽ thử dự đoán 1 bức ảnh trước
+
+```python
+data = np.load("data/mnist.npz")
+x = data["x_train"][0]
+y = np.zeros((1, 10))
+y[0, data["y_train"][0]] = 1.0 
+x = x.reshape(1, -1) / 255.0
+
+print("Dự đoán: ", output)
+print("Thực tế: ", y)
+```
+
+output là:
+Dự đoán:  [[0.42956631 0.94434944 0.91935676 0.35771531 0.88010886 0.88533065 0.0916909  0.35193381 0.25403093 0 52514561]]
+Thực tế:  [[0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]]
+
+Nghĩa là mạng Neural hiện tại của chúng ta đang đoán là số 1, còn đáp án chính xác là số 5.
+
+Để mạng của chúng tạ có thể đoán chính xác, thì nó bắt buộc phải qua quá trình học. Vậy thì làm sao những dòng code vô tri của mạng này, lại có thể "học" được? 
+
+Con người chúng ta muốn học được một thứ gì đó thì phải biết được cái gì là đúng, cái gì là sai. Vậy làm sao để chúng ta có thể nói với máy tính là kết quả nó cho ra là đúng hay là sai? Các nhà khoa học máy tính/ toán học đã nghĩ ra một khái niệm chính là "Cost", Cost càng thấp mạng càng gần với việc trả lời đúng, ngược lại Cost càng cao thì mạng chỉ đang cho ra một kết quả "utter trash". Cost được tính như sau:
+
+(...hình...)
+
+
+
 
 
 
