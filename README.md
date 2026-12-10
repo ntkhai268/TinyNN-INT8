@@ -213,12 +213,11 @@ $$
 C(\hat{y}, y) = C(w_1, w_2, \dots, w_n, b_1, b_2, \dots, b_m)
 $$
 
-Để dễ hình dung, chúng ta lại tiếp tục chiêu bài đơn giản hóa nó. Ta sẽ gom lại với chỉ một biến
+Để dễ hình dung, chúng ta lại tiếp tục chiêu bài đơn giản hóa nó. Ta sẽ gom lại với chỉ một biến:
 
 $$
 C(w_1, w_2, \dots) = C(W)
 $$
-
 
 Như vậy chúng ta đã có một hàm với chỉ một biến đầu vào. Để tìm min nhỏ nhất của hàm C, ta cứ pick đại một điểm P bất kì, rồi tính đạo hàm của điểm đó, xem nó dương hay âm. Nếu dương thì hàm số đang đi lên tại điểm P, chúng ta sẽ đi ngược lại chiều của đạo hàm để tiếp tục tìm giá trị cực tiểu, nếu âm thì hàm số đang đi xuống, chúng ta sẽ đi theo hướng đó để tìm cực tiểu.
 
@@ -230,6 +229,11 @@ Nếu hàm chỉ có 1 cực tiểu, thì đương nhiên với cách này chún
 
 Với mạng neural nhiều tham số như vậy, chúng ta cũng không thể tránh khỏi trường hợp đó, tuy nhiên, sau này chúng ta sẽ tìm cách giải quyết vấn đề này sau. Mục tiêu của chúng ta bây giờ là tìm cách làm như nào để mạng neural có thể tối ưu các tham số của nó để hàm Cost trở nên thấp nhất có thể, aka, "có thể học".
 
+Giả sử bằng một cách thần kì nào đó, chúng ta có thể tính được đạo hàm của hàm số C(W), ta gọi là C'(W) chẳng hạn, nó sẽ là vector ... (bạn điền vào, tôi nghĩ là nên điền vector dọc với ngoặc vuông cho đẹp, có thể xuống dòng và ví dụ cụ thể ở bên phải để người đọc dễ hình dung)
+
+Với ví dụ trên, ta có thể thấy được là w1, w2 đang tăng, và w3 đang giảm, vậy chúng ta chỉ cần lấy ngược hướng đạo hàm này, sẽ ra được một vector "rút kinh nghiệm", hay vector "học" (tên tự chế) là -..., và nó được gọi với cái tên chính xác là gradient desent.
+
+Và việc học của chúng ta cũng rất đơn giản là chỉ cần lấy trọng số hiện tại, cộng với gradient desent (hay trừ với vector gradient), thì chúng ta có thể thể hiện được việc học của máy.
 
 
 
