@@ -207,6 +207,30 @@ def cal_cost(y_pred, y_true):
     return np.mean(np.sum((y_pred - y_true) ** 2, axis=1))
 ```
 
+Vậy bây giờ chúng ta đã có một mục tiêu rõ ràng, đó chính là làm sao cho Cost thấp nhất có thể (điều đó đồng nghĩa với việc mạng của chúng ta đoán càng chính xác). Hãy xem lại công thức Cost, chúng ta đang có 2 biến là y_pred và y_true, nhưng thực chất, để tạo ra y_pred thì chúng ta cần hàng chục ngàn weight + bias, và việc tìm Cost thấp nhất không khác gì bài toán tìm giá trị thấp nhất của một hàm số như chúng ta học toán cấp 3 và đại học ở các môn đại cương cả, có điều giờ quy mô nó lên tới hàng chục ngàn biến. 
+
+$$
+C(\hat{y}, y) = C(w_1, w_2, \dots, w_n, b_1, b_2, \dots, b_m)
+$$
+
+Để dễ hình dung, chúng ta lại tiếp tục chiêu bài đơn giản hóa nó. Ta sẽ gom lại với chỉ một biến
+
+$$
+C(w_1, w_2, \dots) = C(W)
+$$
+
+
+Như vậy chúng ta đã có một hàm với chỉ một biến đầu vào. Để tìm min nhỏ nhất của hàm C, ta cứ pick đại một điểm P bất kì, rồi tính đạo hàm của điểm đó, xem nó dương hay âm. Nếu dương thì hàm số đang đi lên tại điểm P, chúng ta sẽ đi ngược lại chiều của đạo hàm để tiếp tục tìm giá trị cực tiểu, nếu âm thì hàm số đang đi xuống, chúng ta sẽ đi theo hướng đó để tìm cực tiểu.
+
+![Tìm cực tiểu của hàm một biến C(W)](docs/gradient-descent-1d.png)
+
+Nếu hàm chỉ có 1 cực tiểu, thì đương nhiên với cách này chúng ta sẽ tìm được cực tiểu toàn cục, nghĩa là đáp án tối ưu nhất, còn giả sử nếu hàm có nhiều cực tiểu, thì chưa chắc cực tiểu của chúng ta là cực tiểu toàn cục, đôi khi nó cũng chỉ là cực tiểu cục bộ. 
+
+![Cực tiểu cục bộ và cực tiểu toàn cục](docs/local-vs-global-minimum.png)
+
+Với mạng neural nhiều tham số như vậy, chúng ta cũng không thể tránh khỏi trường hợp đó, tuy nhiên, sau này chúng ta sẽ tìm cách giải quyết vấn đề này sau. Mục tiêu của chúng ta bây giờ là tìm cách làm như nào để mạng neural có thể tối ưu các tham số của nó để hàm Cost trở nên thấp nhất có thể, aka, "có thể học".
+
+
 
 
 
