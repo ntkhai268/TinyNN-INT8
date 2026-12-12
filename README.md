@@ -2,7 +2,9 @@
 
 Đơn giản hóa lại một Neural Network chúng ta sẽ có:
 
-![Simplified 4-Layer Neural Network](docs/simplified-neural-network.png)
+<p align="center">
+  <img src="docs/simplified-neural-network.png" alt="Simplified 4-Layer Neural Network" />
+</p>
 
 Khi đó, dễ thấy là một thực thể Neural Network sẽ có các layer (các layer ở đây tương ứng sẽ là những Neural, vì chúng ta đang đơn giản hóa), mỗi Neural sẽ có input và output, và sâu bên trong Neural cũng sẽ có hàm kích hoạt(activation function), kèm theo đó là trọng số(weight), và bias.
 
@@ -37,11 +39,15 @@ Thử code xem trường hợp mạng Neural của chúng ta gấp đôi số ne
  
 Cùng tính tay một biểu thức của 1 neural bất kì, ta được công thức như sau:
 
-![Single Neuron h11](docs/single-neuron-h11.png)
+<p align="center">
+  <img src="docs/single-neuron-h11.png" alt="Single Neuron h11" />
+</p>
 
 Nhìn vào công thức này, chúng ta có thể liên tưởng tới phép nhân của 2 ma trận (viết lại như sau).
 
-![Matrix Multiplication View](docs/matrix-multiplication-view.png)
+<p align="center">
+  <img src="docs/matrix-multiplication-view.png" alt="Matrix Multiplication View" />
+</p>
 
 vậy nên, chúng ta có thể sửa nhẹ hàm forward() lại để đáp ứng cho 2 ma trận
 
@@ -148,7 +154,9 @@ Vì đầu vào là một hình ảnh, hay nói cách khác là một ma trận 
 
 Chúng ta sẽ khai báo một mạng nơ ron với kiến trúc như bên dưới để hoàn thành bài toán này, thật ra số lớp, số neural ở lớp ẩn tùy thuộc vào chúng ta quyết định, không phải là bắt buộc phải làm giống bên dưới.
 
-![MNIST Architecture 784-16-16-10](docs/mnist-architecture.png)
+<p align="center">
+  <img src="docs/mnist-architecture.png" alt="MNIST Architecture 784-16-16-10" />
+</p>
 
 
 ```python
@@ -221,21 +229,25 @@ $$
 
 Như vậy chúng ta đã có một hàm với chỉ một biến đầu vào. Để tìm min nhỏ nhất của hàm C, ta cứ pick đại một điểm P bất kì, rồi tính đạo hàm của điểm đó, xem nó dương hay âm. Nếu dương thì hàm số đang đi lên tại điểm P, chúng ta sẽ đi ngược lại chiều của đạo hàm để tiếp tục tìm giá trị cực tiểu, nếu âm thì hàm số đang đi xuống, chúng ta sẽ đi theo hướng đó để tìm cực tiểu.
 
-![Tìm cực tiểu của hàm một biến C(W)](docs/gradient-descent-1d.png)
+<p align="center">
+  <img src="docs/gradient-descent-1d.png" alt="Tìm cực tiểu của hàm một biến C(W)" />
+</p>
 
 Nếu hàm chỉ có 1 cực tiểu, thì đương nhiên với cách này chúng ta sẽ tìm được cực tiểu toàn cục, nghĩa là đáp án tối ưu nhất, còn giả sử nếu hàm có nhiều cực tiểu, thì chưa chắc cực tiểu của chúng ta là cực tiểu toàn cục, đôi khi nó cũng chỉ là cực tiểu cục bộ. 
 
-![Cực tiểu cục bộ và cực tiểu toàn cục](docs/local-vs-global-minimum.png)
+<p align="center">
+  <img src="docs/local-vs-global-minimum.png" alt="Cực tiểu cục bộ và cực tiểu toàn cục" />
+</p>
 
 Với mạng neural nhiều tham số như vậy, chúng ta cũng không thể tránh khỏi trường hợp đó, tuy nhiên, sau này chúng ta sẽ tìm cách giải quyết vấn đề này sau. Mục tiêu của chúng ta bây giờ là tìm cách làm như nào để mạng neural có thể tối ưu các tham số của nó để hàm Cost trở nên thấp nhất có thể, aka, "có thể học".
 
-Giả sử bằng một cách thần kì nào đó, chúng ta có thể tính được đạo hàm của hàm số C(W), ta gọi là $\nabla C(W)$ (hay $C'(W)$) chẳng hạn, nó sẽ là vector:
+Giả sử bằng một cách thần kì nào đó, chúng ta có thể tính được đạo hàm của hàm số C(W), ta gọi là $\nabla C(W)$ (hay $C^{\prime}(W)$) chẳng hạn, nó sẽ là vector:
 
 $$
 \nabla C(W) = \begin{bmatrix}
-\dfrac{\partial C}{\partial w_1} \\[6pt]
-\dfrac{\partial C}{\partial w_2} \\[6pt]
-\dfrac{\partial C}{\partial w_3} \\[4pt]
+\dfrac{\partial C}{\partial w_1} \\
+\dfrac{\partial C}{\partial w_2} \\
+\dfrac{\partial C}{\partial w_3} \\
 \vdots
 \end{bmatrix}
 \quad \text{Ví dụ:} \quad
@@ -273,10 +285,36 @@ Dự đoán:  [[0.4 0.9 0.9 0.6 0.8 0.8 0.01 0.3 0.2 0.5 ]]
 Thực tế:  [[0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]]
 ```
 
-![Điều chỉnh mong muốn ở lớp Output (Ảnh số 5)](docs/output-desired-adjustments.png)
+<p align="center">
+  <img src="docs/output-desired-adjustments.png" alt="Điều chỉnh mong muốn ở lớp Output (Ảnh số 5)" />
+</p>
+
+Như vậy, đại đa số các kết quả của neural lớp cuối cùng chúng ta đều muốn nó giảm xuống về gần 0.0 nhất có thể, chỉ riêng neural thứ 5 (stt đánh từ 0) thì chúng ta muốn nó nhích nhẹ để có thể gần với 1.0 hơn.
+
+Lấy đại 1 neural bất kì nào đó, giả sử là neural thứ 5 đi, nó đang là 0.9 và muốn tăng lên gần 1.0, vậy chúng ta cùng xem giá trị của nó được những thứ gì quyết định.
+
+Cùng nhìn xem neural này đều được tạo nên từ 16 weight ($w$), 16 giá trị kích hoạt ($a$) cùng với 1 bias ($b$). Để tăng được giá trị này thì chúng ta có 3 hướng:
+- Tăng $b$
+- Tăng $w_i$
+- Thay đổi $a_i$
+
+<p align="center">
+  <img src="docs/neuron-3-ways-to-adjust.png" alt="3 cách tăng giá trị nơ-ron số 5" />
+</p>
 
 
+Chúng ta có thể kiểm soát được $b$, kiểm soát được $w_i$, nhưng làm sao chúng ta có thể kiểm soát được các $a_i$? Điều này còn liên quan tới các lớp trước, tuy nhiên, chúng ta cũng nên ghi nhận **mong muốn thay đổi** của các neural đó, giả sử neural thứ 0 của hidden 2 chúng ta muốn tăng, còn neural thứ 15 chúng ta muốn giảm, sau này chúng ta sẽ áp dụng bước này cho chính neural đó.
 
+Tuy nhiên, chúng ta nên nhớ rằng các **mong muốn thay đổi** đó chỉ đang áp dụng cho neural số 5 ở layer output, còn 9 neural khác nữa, chúng ta sẽ cộng dồn chúng lại thì sẽ được giá trị **mong muốn thay đổi** cuối cùng của từng neural ở lớp này.
 
+<p align="center">
+  <img src="docs/hidden2-desired-sum.png" alt="Cộng dồn mong muốn thay đổi tại Hidden 2" />
+</p>
 
+Khi có các giá trị mong muốn đó, chúng ta áp dụng bước này thêm một lần nữa, sẽ có các giá trị mong muốn của các neural thuộc layer trước đó.
 
+<p align="center">
+  <img src="docs/propagate-backwards.png" alt="Lan truyền ngược (Propagate backwards)" />
+</p>
+
+và cứ như thế, khi về được lớp đầu tiên, chúng ta chỉ cần kiểm soát $w_i$ và $b$ thôi, vì $a_i$ lúc này là đầu vào, là hằng số của mỗi ảnh đó rồi, nên chúng ta không thể thay đổi nữa.
