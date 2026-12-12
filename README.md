@@ -213,7 +213,7 @@ $$
 C(\hat{y}, y) = C(w_1, w_2, \dots, w_n, b_1, b_2, \dots, b_m)
 $$
 
-Để dễ hình dung, chúng ta lại tiếp tục chiêu bài đơn giản hóa nó. Ta sẽ gom lại với chỉ một biến:
+Để dễ hình dung, chúng ta lại tiếp tục chiêu bài đơn giản hóa mọi thứ. Ta sẽ gom lại với chỉ một biến:
 
 $$
 C(w_1, w_2, \dots) = C(W)
@@ -263,6 +263,17 @@ Và việc học của chúng ta cũng rất đơn giản là chỉ cần lấy 
 $$
 W_{\text{mới}} = W + \big(-\nabla C(W)\big) = W - \nabla C(W)
 $$
+
+Vậy làm sao để tìm ra chính xác bộ giá trị tăng giảm $-\nabla C(W)$ đó? Trước khi đi vào bản chất toán học, hãy nhìn việc này bằng một góc nhìn dễ hình dung hơn, giúp chúng ta có một trực giác về quá trình này hơn.
+
+Tiếp tục với ví dụ ở trên (nhưng làm tròn để dễ hình dung)
+
+```text
+Dự đoán:  [[0.4 0.9 0.9 0.6 0.8 0.8 0.01 0.3 0.2 0.5 ]]
+Thực tế:  [[0. 0. 0. 0. 0. 1. 0. 0. 0. 0.]]
+```
+
+![Điều chỉnh mong muốn ở lớp Output (Ảnh số 5)](docs/output-desired-adjustments.png)
 
 
 
