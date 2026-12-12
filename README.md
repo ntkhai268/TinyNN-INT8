@@ -317,4 +317,8 @@ Khi có các giá trị mong muốn đó, chúng ta áp dụng bước này thê
   <img src="docs/propagate-backwards.png" alt="Lan truyền ngược (Propagate backwards)" />
 </p>
 
-và cứ như thế, khi về được lớp đầu tiên, chúng ta chỉ cần kiểm soát $w_i$ và $b$ thôi, vì $a_i$ lúc này là đầu vào, là hằng số của mỗi ảnh đó rồi, nên chúng ta không thể thay đổi nữa.
+Và cứ như thế, khi về được lớp đầu tiên, chúng ta chỉ cần kiểm soát $w_i$ và $b$ thôi, vì $a_i$ lúc này là đầu vào, là hằng số của mỗi ảnh đó rồi, nên chúng ta không thể thay đổi nữa.
+
+Sau đó, chúng ta sẽ áp dụng cho nhiều đầu vào khác nhau (vì đơn giản chúng ta không chỉ học riêng cho việc nhận diện số 5) và chúng ta sẽ cộng lại giá trị của từng weight và bias tương ứng, chúng ta sẽ có được giá trị thay đổi cuối cùng.
+
+Vậy là chúng ta đã tìm được đạo hàm $-\nabla C(W)$ mà không cần dùng bất kì phép tính phức tạp nào ở đây cả. Và phương pháp này có một cái tên là, **Lan Truyền Ngược**, Backpropagation (back-propagation, back là ngược, propagation là lan truyền).
